@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fake FlightRadar</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+html,body,#map{
+    margin:0;
+    width:100%;
+    height:100%;
+}
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script>
+
+const map = L.map('map').setView([39,35],6);
+
+L.tileLayer(
+'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+).addTo(map);
+
+const planes = [];
+
+for(let i=0;i<50;i++){
+
+    const lat = 36 + Math.random()*6;
+    const lon = 26 + Math.random()*18;
+
+    const marker = L.marker([lat,lon])
+        .addTo(map);
+
+    marker.bindPopup(
+        "Flight: TK" +
+        Math.floor(Math.random()*9999)
+    );
+
+    planes.push({
+        marker,
+        lat,
+        lon,
+        speed:(Math.random()-0.5)*0.05,
+        speed2:(Math.random()-0.5)*0.05
+    });
+}
+
+setInterval(()=>{
+
+    planes.forEach(p=>{
+
+        p.lat += p.speed;
+        p.lon += p.speed2;
+
+        p.marker.setLatLng([p.lat,p.lon]);
+
+    });
+
+},100);
+
+</script>
+
+</body>
+</html>
